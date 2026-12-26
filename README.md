@@ -1,31 +1,31 @@
 # photo-deco (lite)
 
-네컷 포토부스 웹페이지(단일 HTML)를 만드는 Claude Code 스킬의 가벼운 배포판입니다.
-카메라로 여러 컷을 자동 연속 촬영해 프레임·스티커로 꾸민 한 장(PNG)으로 모으고, 메일·구글 드라이브·기기 저장으로 받는 페이지를 틀에서 시작해 설정만 채웁니다. 사진은 기기 안에서 만들어지고 서버가 없습니다.
+A lightweight distribution of the Claude Code skill that builds a four-cut photo booth web page as a single HTML file.
+The page takes several shots in a row with the camera and combines them into one PNG decorated with a frame and stickers. People can then email it, save it to Google Drive or save it to their device. Claude starts from a template and only fills in the settings. Photos are made on the device, and there is no server.
 
-![틀 미리보기](assets/booth-preview.png)
+![Template preview](assets/booth-preview.png)
 
-## 구조
+## Layout
 
 ```text
-photo-deco-lite/         저장소 루트 = 스킬 폴더
-├─ SKILL.md              Claude 가 따르는 절차와 확인할 것
-├─ assets/booth.html     포토부스 틀 (화면·카메라·합성·받기가 다 들어 있다)
-├─ references/설정.md    설정(booth-config) 칸 설명과 예
-└─ scripts/inline.py     assets/ 그림을 data URL 로 넣은 한 파일 만들기
+photo-deco-lite/         repository root = skill folder
+├─ SKILL.md              the steps Claude follows and what it checks
+├─ assets/booth.html     photo booth template (screens, camera, compositing and saving are all in here)
+├─ references/설정.md    explains each setting in booth-config, with examples
+└─ scripts/inline.py     makes one file with the pictures in assets/ embedded as data URLs
 ```
 
-이 폴더를 스킬 폴더(예: `~/.claude/skills/photo-deco`)에 두면 "네컷 포토부스 만들어줘" 같은 요청에 스킬이 쓰입니다.
+Place this folder in your skills folder (for example, `~/.claude/skills/photo-deco`), and Claude Code will use it for requests like "네컷 포토부스 만들어줘" ("Make me a four-cut photo booth").
 
-## 요구사항
+## Requirements
 
-- Python 3.9 이상 (`python3`) — `scripts/inline.py`만 씁니다. 표준 라이브러리만 씁니다
+- Python 3.9 or later (`python3`) — only `scripts/inline.py` uses it, and it uses only the standard library
 
-## 사용 예
+## Usage
 
-Claude Code 에서: "겨울 행사용 네컷 포토부스 만들어줘. 이름은 메리네컷, 그림은 ./재료/assets 에 있어"
+In Claude Code: "겨울 행사용 네컷 포토부스 만들어줘. 이름은 메리네컷, 그림은 ./재료/assets 에 있어" ("Make a four-cut photo booth for a winter event. Call it 메리네컷. The pictures are in ./재료/assets")
 
-Claude 는 틀을 `부스/index.html`로 옮기고, 설정·`:root` 색·스티커 줄을 채운 뒤 SKILL.md 의 "확인할 것"으로 살피고, 마지막에 그림을 넣은 한 파일을 만듭니다.
+Claude copies the template to `부스/index.html`, fills in the settings, `:root` colors and sticker lines, checks the result against the checklist in SKILL.md, then makes one file with the pictures embedded.
 
 ```bash
 python3 ~/.claude/skills/photo-deco/scripts/inline.py 부스/index.html   # → 부스/index-한파일.html
